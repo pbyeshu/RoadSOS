@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>RoadSoS – Emergency Services Locator</title>
+    <!-- External resources -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Local styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Loading Overlay -->
+<div id="loading-overlay">
+    <span class="material-icons">autorenew</span>
+    <p>Getting your location...</p>
+</div>
+
+<!-- Main App -->
+<div id="app">
+    <!-- Sidebar -->
+    <aside id="sidebar" role="complementary" aria-label="Emergency services panel">
+        <div class="mobile-handle"></div>
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <span class="material-icons">emergency</span>
+            </div>
+            <div>
+                <h1>RoadSoS</h1>
+                <div class="brand-sub">Emergency Services Locator</div>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <div class="search-box" role="search">
+                <span class="material-icons">search</span>
+                <input type="text" id="search-input" placeholder="Search for an address..." aria-label="Search for an address" autocomplete="off">
+                <button id="search-clear" class="search-clear" aria-label="Clear search">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div id="search-dropdown" class="search-dropdown" role="listbox"></div>
+        </div>
+
+        <div class="emergency-buttons" role="group" aria-label="Emergency categories">
+            <button class="emergency-btn" data-category="hospital" aria-label="Find hospitals">
+                <span class="material-icons">local_hospital</span>
+                <span>Hospital</span>
+            </button>
+            <button class="emergency-btn" data-category="police" aria-label="Find police stations">
+                <span class="material-icons">local_police</span>
+                <span>Police</span>
+            </button>
+            <button class="emergency-btn" data-category="towing" aria-label="Find towing services">
+                <span class="material-icons">build</span>
+                <span>Towing</span>
+            </button>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <div id="results-panel" class="results-panel">
+            <div id="results-content">
+                <div class="empty-state" id="empty-state">
+                    <span class="material-icons">crisis_alert</span>
+                    <p>Select an emergency service above to find the nearest locations</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="chat-input-container">
+            <span class="material-icons chat-icon">chat</span>
+            <input type="text" id="chat-input" placeholder="Ask me (e.g., 'I need an ambulance')" aria-label="Ask for emergency help">
+            <button class="chat-send-btn" id="chat-send" aria-label="Send message">
+                <span class="material-icons">send</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Map Area -->
+    <div id="map-container">
+        <div id="map"></div>
+        <button id="locate-btn" aria-label="Center on my location">
+            <span class="material-icons">my_location</span>
+        </button>
+    </div>
+</div>
+
+<!-- Mobile Menu Toggle -->
+<button id="menu-toggle" aria-label="Toggle panel">
+    <span class="material-icons">menu</span>
+</button>
+
+<!-- Main JavaScript -->
+<script src="script.js"></script>
+</body>
+</html>
